@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Tech-Kunst</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="home-screen" class="card">
+            <div class="logo-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSANdsKA1-U44v-YhjMrOuNEKefHAXlOs-GkA&s" alt="Logo Mahanaym" class="logo">
+            </div>
+
+            <h1>Ciencia Challenge</h1>
+            <p>Elige tu especialidad:</p>
+            <div class="category-grid">
+                <button class="btn-category" onclick="startTrivia('fisica')">Física</button>
+                <button class="btn-category" onclick="startTrivia('quimica')">Química</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="card hidden">
+            <div class="logo-container mini">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSANdsKA1-U44v-YhjMrOuNEKefHAXlOs-GkA&s" alt="Logo" class="logo">
+            </div>
+            
+            <div class="header">
+                <div class="stat">Puntos: <span id="score">0</span></div>
+                <div id="timer" class="timer">15</div>
+                <div id="difficulty" class="badge">Nivel</div>
+            </div>
+            
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+
+            <h2 id="question-text">Cargando pregunta...</h2>
+            <div id="answer-grid" class="answer-grid">
+                </div>
+        </div>
+
+        <div id="result-screen" class="card hidden">
+            <h2>¡Misión Completada!</h2>
+            <div class="final-score-display">
+                <span id="final-score">0</span>
+                <p>Puntos Totales</p>
+            </div>
+            <button class="btn-restart" onclick="location.reload()">Reintentar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+:root {
+    /* Paleta vibrante y moderna */
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --card-bg: #ffffff;
+    --primary: #6c5ce7; /* Morado eléctrico */
+    --accent: #00cec9;  /* Turquesa brillante */
+    --correct: #00b894; /* Verde esmeralda */
+    --incorrect: #ff7675; /* Coral rojizo */
+    --text-dark: #2d3436;
+    --gold: #fdcb6e;    /* Dorado para el puntaje */
+}
+
+/* --- ESTILO PARA EL LOGO (TAMAÑO MEDIO) --- */
+.logo-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    width: 120px; /* Tamaño medio ajustado */
+    height: auto;
+    border-radius: 50%;
+    border: 4px solid var(--accent); /* Usa tu color turquesa */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: var(--text-dark);
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    display: flex; /* Añadido para mejor alineación vertical */
+    flex-direction: column;
+}
+
+.hidden { display: none; }
+
+/* Cabecera con estilo de videojuego */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    background: #f1f2f6;
+    padding: 10px 15px;
+    border-radius: 15px;
+}
+
+.stat { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+#score { color: #e67e22; }
+
+.timer {
+    background: var(--primary);
+    color: white;
+    width: 55px;
+    height: 55px;
+    line-height: 55px;
+    border-radius: 50%;
+    font-weight: 900;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.4);
+}
+
+.badge {
+    background: var(--gold);
+    color: #a44e00;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.progress-bar {
+    background: #dfe6e9;
+    height: 12px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.answer-grid {
+    display: grid;
+    gap: 12px;
+}
+
+button {
+    padding: 16px;
+    border: 2px solid #edeff2;
+    border-radius: 14px;
+    background: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover:not(:disabled) {
+    background: #f9f9ff;
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.15);
+}
+
+.correct { 
+    background: var(--correct) !important; 
+    color: white !important; 
+    border-color: transparent !important;
+    transform: scale(1.03);
+}
+
+.incorrect { 
+    background: var(--incorrect) !important; 
+    color: white !important; 
+    border-color: transparent !important;
+    animation: shake 0.4s;
+}
+
+.btn-category, .btn-restart {
+    background: var(--primary);
+    color: white;
+    width: 100%;
+    border: none;
+    margin-top: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 18px;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
